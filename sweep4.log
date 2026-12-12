@@ -1,0 +1,35 @@
+====================================================================
+NULL TEST (H_PK, no bistability) -- gates everything downstream
+====================================================================
+  median fitted ke0 / true ke0, by ramp rate (0.1, 0.3, 0.5, 0.7, 0.9):
+    [0.9883 0.9879 0.9873 0.9859 0.9839]
+  max/min across rates = 1.0044  (1.000 = perfectly rate-independent)
+  mean |ke0_hat/ke0_true - 1| = 1.39%
+  -> NULL TEST PASS
+
+====================================================================
+SWEEP: 9 windows x 8 subjects x 5 rates, tau_n=0.5, sigma=0.2
+====================================================================
+  R_HPK  (no bistability, no monitor lag) = 8.0579 +/- 0.0139 BIS
+  R_HPK' (no bistability, 21.1 s lag)     = 8.1240 +/- 0.0222 BIS
+  R_HNI0 (H_NI at window -> 0)            = 8.2218 +/- 0.0430 BIS   <- the null
+  finite-unit artefact floor R_HNI0 - R_HPK' = +0.0978 BIS
+  separation margin delta0 = 2 SE = 0.1397 BIS
+  reference line (Eleveld residual SD)    = 8.03 BIS
+
+    window   % Ce50     R_HNI   vs HPKp   vs HNI0  detect?
+    0.0308     1.00    8.3170    0.1930    0.0953       no
+    0.0488     1.59    8.2790    0.1550    0.0572       no
+    0.0775     2.51    8.4079    0.2839    0.1861      YES
+    0.1228     3.99    8.3892    0.2652    0.1674      YES
+    0.1948     6.32    8.5184    0.3944    0.2967      YES
+    0.3089    10.03    8.6138    0.4898    0.3920      YES
+    0.4899    15.91    8.8131    0.6890    0.5913      YES
+    0.7769    25.22    9.2495    1.1255    1.0277      YES
+    1.2320    40.00    9.4359    1.3119    1.2142      YES
+
+  DETECTION THRESHOLD = 0.0775 ug/mL (2.5% of Ce50)
+  -> Above this window the joint five-rate fit can no longer
+     absorb the bistability: protocol diversity DOES help.
+
+  wrote results.json   (1661.1 s)

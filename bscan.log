@@ -1,0 +1,13 @@
+  dose   window    hyp    ramps    bolus  ramp/bolus
+   150       --  H_PKp    0.948    0.823       1.152
+   150       5%   H_NI    0.781    0.550       1.420
+   150      20%   H_NI    0.526    0.434       1.211
+   150      40%   H_NI    0.386    0.207       1.868
+   200       --  H_PKp    0.948    0.865       1.096
+   200       5%   H_NI    0.781    0.528       1.479
+   200      20%   H_NI    0.526    0.411       1.278
+   200      40%   H_NI    0.386    0.329       1.175
+
+  H_NI ramp/bolus ranges 1.175 to 1.868 over 6 configurations
+  all > 1? True   (>1 means bolus biased MORE than ramps)
+  observed Doufas/Schnider = 0.370 (<1)

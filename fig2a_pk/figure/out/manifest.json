@@ -1,0 +1,731 @@
+{
+ "name": "fig2a_pk",
+ "mode": "design",
+ "format": "journal",
+ "widthMM": 168,
+ "heightMM": 74,
+ "W": 476.22047244094495,
+ "H": 209.76377952755908,
+ "texts": [
+  {
+   "s": "A",
+   "role": "panel",
+   "box": {
+    "x": 5.102362155914307,
+    "y": 5.202000647783279,
+    "w": 5.777622222900391,
+    "h": 9.000432968139648
+   },
+   "size": 8,
+   "minSize": 8,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1a1a1a",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "Three-compartment pharmacokinetic model  (Equations 1 and 2)",
+   "role": "label",
+   "box": {
+    "x": 72.76209878921509,
+    "y": 7.704298496246338,
+    "w": 260.7899169921875,
+    "h": 9.309260368347168
+   },
+   "size": 8.6,
+   "minSize": 8.6,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#5B7C99",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "Propofol infusion",
+   "role": "label",
+   "box": {
+    "x": 4.3127676248550415,
+    "y": 124.80769968032837,
+    "w": 64.03433227539062,
+    "h": 9.208531379699707
+   },
+   "size": 8.6,
+   "minSize": 8.6,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#3C3C3C",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "normal"
+  },
+  {
+   "s": "I(t)",
+   "role": "label",
+   "box": {
+    "x": 30.458557605743408,
+    "y": 140.42140817642212,
+    "w": 11.74275016784668,
+    "h": 11.250534057617188
+   },
+   "size": 9.6,
+   "minSize": 9.6,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Blood (central)",
+   "role": "label",
+   "box": {
+    "x": 111.29411172866821,
+    "y": 106.59157419204712,
+    "w": 63.460086822509766,
+    "h": 10.500505447387695
+   },
+   "size": 9,
+   "minSize": 9,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "C1,   V1 = 6.28 L",
+   "role": "label",
+   "box": {
+    "x": 114.35871744155884,
+    "y": 119.60310220718384,
+    "w": 57.330894470214844,
+    "h": 11.408432006835938
+   },
+   "size": 8.6,
+   "minSize": 6.191999999999999,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#3C3C3C",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Lean tissue",
+   "role": "label",
+   "box": {
+    "x": 245.7972321510315,
+    "y": 52.46378183364868,
+    "w": 49.478946685791016,
+    "h": 10.500502586364746
+   },
+   "size": 9,
+   "minSize": 9,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "C2,   V2 = 25.5 L",
+   "role": "label",
+   "box": {
+    "x": 241.87126779556274,
+    "y": 63.91392755508423,
+    "w": 57.33088684082031,
+    "h": 11.408432006835938
+   },
+   "size": 8.6,
+   "minSize": 6.191999999999999,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#3C3C3C",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Fat",
+   "role": "label",
+   "box": {
+    "x": 263.78638315200806,
+    "y": 157.33638620376587,
+    "w": 13.500650405883789,
+    "h": 10.500505447387695
+   },
+   "size": 9,
+   "minSize": 9,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "C3,   V3 = 273 L",
+   "role": "label",
+   "box": {
+    "x": 243.066641330719,
+    "y": 169.04675912857056,
+    "w": 54.94013977050781,
+    "h": 11.408416748046875
+   },
+   "size": 8.6,
+   "minSize": 6.191999999999999,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#3C3C3C",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Q2 = 1.83 L/min",
+   "role": "label",
+   "box": {
+    "x": 125.99400186538696,
+    "y": 47.097102880477905,
+    "w": 58.666893005371094,
+    "h": 11.352432250976562
+   },
+   "size": 8.4,
+   "minSize": 6.048,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#5B7C99",
+   "halo": true,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Q3 = 1.11 L/min",
+   "role": "label",
+   "box": {
+    "x": 126.61512613296509,
+    "y": 144.32492685317993,
+    "w": 58.04576873779297,
+    "h": 11.352432250976562
+   },
+   "size": 8.4,
+   "minSize": 6.048,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#5B7C99",
+   "halo": true,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "ClearanceCL = 1.79 L/min",
+   "role": "label",
+   "box": {
+    "x": 84.6493821144104,
+    "y": 161.23987436294556,
+    "w": 59.49897003173828,
+    "h": 18.91241455078125
+   },
+   "size": 8.4,
+   "minSize": 8.4,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#5B7C99",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "ke0 = 0.146 min-1",
+   "role": "label",
+   "box": {
+    "x": 233.32143259048462,
+    "y": 81.44133281707764,
+    "w": 69.22599792480469,
+    "h": 13.440361022949219
+   },
+   "size": 9,
+   "minSize": 6.4799999999999995,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#7B3FA0",
+   "halo": true,
+   "rotate": 0,
+   "italic": true,
+   "weight": "bold"
+  },
+  {
+   "s": "one-way, no mass transfer",
+   "role": "label",
+   "box": {
+    "x": 222.31113290786743,
+    "y": 105.29050302505493,
+    "w": 91.3492431640625,
+    "h": 8.390331268310547
+   },
+   "size": 7.8,
+   "minSize": 7.8,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#7B3FA0",
+   "halo": true,
+   "rotate": 0,
+   "italic": false,
+   "weight": "normal"
+  },
+  {
+   "s": "Effect site (brain)",
+   "role": "label",
+   "box": {
+    "x": 363.9232850074768,
+    "y": 106.59157419204712,
+    "w": 73.4566650390625,
+    "h": 10.500505447387695
+   },
+   "size": 9,
+   "minSize": 9,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "bold"
+  },
+  {
+   "s": "Ce,  hypothetical",
+   "role": "label",
+   "box": {
+    "x": 370.49780893325806,
+    "y": 120.38378763198853,
+    "w": 60.307586669921875,
+    "h": 11.408432006835938
+   },
+   "size": 8.6,
+   "minSize": 6.191999999999999,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#3C3C3C",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "dCe/dt = ke0(C1 − Ce)",
+   "role": "label",
+   "box": {
+    "x": 358.8664002418518,
+    "y": 137.8191361427307,
+    "w": 83.5704345703125,
+    "h": 12.270469665527344
+   },
+   "size": 9,
+   "minSize": 6.4799999999999995,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#1F1F1F",
+   "halo": false,
+   "rotate": 0,
+   "italic": true,
+   "weight": "normal"
+  },
+  {
+   "s": "Outside the mass-balance model:it removes no drug from the bloodand does not feed back into it.",
+   "role": "label",
+   "box": {
+    "x": 342.38904428482056,
+    "y": 157.33646249771118,
+    "w": 116.525146484375,
+    "h": 26.65838623046875
+   },
+   "size": 7.8,
+   "minSize": 7.8,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#6E6E6E",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "normal"
+  },
+  {
+   "s": "Volumes are fitted model parameters, not anatomical volumes; compartments are not drawn to scale.",
+   "role": "label",
+   "box": {
+    "x": 70.15980386734009,
+    "y": 192.4674744606018,
+    "w": 348.25115966796875,
+    "h": 8.299002647399902
+   },
+   "size": 7.8,
+   "minSize": 7.8,
+   "family": "Arial, Helvetica, sans-serif",
+   "color": "#6E6E6E",
+   "halo": false,
+   "rotate": 0,
+   "italic": false,
+   "weight": "normal"
+  }
+ ],
+ "strokes": [
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.26,
+   "tag": "polygon",
+   "part": "syringe"
+  },
+  {
+   "w": 0.5204595327223441,
+   "tag": "polygon",
+   "part": "syringe"
+  },
+  {
+   "w": 0.5204595327223441,
+   "tag": "rect",
+   "part": "syringe"
+  },
+  {
+   "w": 0.624551439266813,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.26,
+   "tag": "line",
+   "part": "syringe"
+  },
+  {
+   "w": 0.5204595327223441,
+   "tag": "rect",
+   "part": "syringe"
+  },
+  {
+   "w": 0.5204595327223441,
+   "tag": "rect",
+   "part": "syringe"
+  },
+  {
+   "w": 0.5204595327223441,
+   "tag": "rect",
+   "part": "syringe"
+  },
+  {
+   "w": 1,
+   "tag": "path",
+   "part": "arrow-shaft"
+  },
+  {
+   "w": 1,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.65,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "line",
+   "part": ""
+  },
+  {
+   "w": 0.65,
+   "tag": "rect",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "circle",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "circle",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "circle",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "circle",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "circle",
+   "part": ""
+  },
+  {
+   "w": 0.65,
+   "tag": "path",
+   "part": "arrow-shaft"
+  },
+  {
+   "w": 0.65,
+   "tag": "path",
+   "part": "arrow-shaft"
+  },
+  {
+   "w": 0.65,
+   "tag": "path",
+   "part": "arrow-shaft"
+  },
+  {
+   "w": 1,
+   "tag": "path",
+   "part": "arrow-shaft"
+  },
+  {
+   "w": 0.65,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.4,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.25,
+   "tag": "path",
+   "part": ""
+  },
+  {
+   "w": 0.65,
+   "tag": "path",
+   "part": ""
+  }
+ ],
+ "images": [],
+ "anchors": {},
+ "relations": [],
+ "drawn": [],
+ "panels": [
+  {
+   "label": "a",
+   "x": 5.10236220472441,
+   "y": 5.10236220472441,
+   "w": 466.0157480314961,
+   "h": 198.42519685039372
+  }
+ ]
+}

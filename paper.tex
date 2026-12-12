@@ -1,0 +1,385 @@
+% ---------------------------------------------------------------------------
+%  Protocol-dependent bias in propofol pharmacodynamic parameter estimation.
+%  Compile with pdflatex. Requires figures/ in the same directory.
+% ---------------------------------------------------------------------------
+\documentclass[10pt]{article}
+
+% 0.95 in margins give \textwidth = 6.60 in = 168 mm, the width every figure
+% was drawn at, so each PDF is placed 1:1 and its labels print at 9 pt.
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{10pt}
+
+% Let a large float share its page with text instead of taking the page alone.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
+
+\title{\bfseries Modeling the Effects of Neural Inertia on Propofol Pharmacodynamics}
+\author{Clara Yu}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+% ===========================================================================
+\begin{abstract}
+\noindent
+The propofol concentration at which patients lose consciousness is higher than the
+concentration at which they regain it. This hysteresis may arise from delayed
+equilibration between plasma and brain, or from \emph{neural inertia}, the resistance of
+cortical circuits to transitions between conscious and unconscious states. We asked how
+neural inertia biases estimates of the effect-site equilibration rate constant $k_{e0}$,
+and whether the administration protocol can expose that bias. We simulated propofol
+pharmacokinetics with either a passive or a bistable cortical response and fitted the same
+conventional passive model to both. With an intrinsic bistable window of 20\% of the
+half-effect concentration, the passive fit underestimated $k_{e0}$ by 49--56\% across five
+infusion rates, and varying the rate changed that bias little. Comparing a gradual ramp with
+a bolus, however, gave a ramp-to-bolus ratio of fitted $k_{e0}$ of $1.54$ under bistability
+against $1.09$ under the passive model. Protocol-dependent estimates may therefore detect
+unmodeled neural dynamics without measuring effect-site concentration; whether they
+distinguish the mechanisms in clinical data remains open.
+\end{abstract}
+
+% ===========================================================================
+\section{Background and motivation}
+
+Propofol is an intravenous anesthetic whose clinical effect depends on its concentration in
+the brain rather than in the plasma, and the two do not equilibrate instantaneously.
+Pharmacokinetic (PK) models describe distribution and clearance; pharmacodynamic (PD) models
+relate concentration to effect. To absorb the delay between them, PK/PD models introduce a
+hypothetical effect-site compartment with concentration $C_e$ that equilibrates with plasma
+at a rate $k_{e0}$. Depth of anesthesia is measured by the bispectral index (BIS), an
+EEG-derived number near 93 when awake and at or below 40 under deep anesthesia, with
+BIS $=50$ the induction and recovery threshold.
+
+Patients lose consciousness at a higher plasma concentration than the one at which they
+recover: the response depends on the history of concentration, not only its current value.
+In a passive model this hysteresis is entirely a consequence of the plasma--effect-site
+delay, so once that delay is removed the concentration--effect relationship is
+single-valued. Alternatively the circuits regulating consciousness may be bistable, with
+conscious and unconscious states both stable over a range of effect-site concentrations, in
+which case hysteresis persists; this is \emph{neural inertia}. Proekt and Kelz (2021) showed
+that a conventional PD model can account for observed hysteresis even when neural inertia
+contributes, so the two cannot be separated by goodness of fit alone. If neural inertia does
+contribute, a conventional model attributes delay arising from cortical dynamics to slower
+effect-site equilibration and underestimates $k_{e0}$; published estimates differ
+substantially, $0.17$~min$^{-1}$ (Doufas et al., 2004) against $0.456$~min$^{-1}$ (Schnider
+et al., 1999). We therefore quantify the bias introduced by fitting a passive model to data
+generated with cortical bistability, and ask whether changing the infusion rate, or
+comparing two administration protocols, can reveal that bias from plasma concentration and
+BIS alone.
+
+% ===========================================================================
+\section{Mathematical models and simulation methods}
+
+We simulated propofol pharmacokinetics under two cortical hypotheses --- a passive
+effect-site delay (H\_PK) and the same delay combined with cortical bistability (H\_NI) ---
+and fitted the same passive model to both (Figures~\ref{fig:design} and~\ref{fig:model}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_design.pdf}
+\caption{\textbf{Study overview.}
+\textbf{(A)} One pharmacokinetic model, with the same true $k_{e0}$, feeds both hypotheses.
+\textbf{(B)} They differ only in the cortex: passive (blue) or bistable (red).
+\textbf{(C)} Each generates plasma concentration and BIS.
+\textbf{(D)} The same passive model is fitted to each dataset, blind to its source.
+\textbf{(E)} Two evaluation metrics. All curves are schematic.}
+\label{fig:design}
+\end{figure}
+
+\subsection{Three-compartment pharmacokinetic model}
+
+The body is three well-mixed compartments: blood, lean tissue and fat. Drug is infused into
+blood, exchanges with the other two, and is cleared only from blood. Writing $\mathbf{C}$
+for the three concentrations,
+\begin{equation}
+\frac{d\mathbf{C}}{dt} = M\mathbf{C} + \frac{I(t)}{V_1}\mathbf{e}_1,
+\qquad
+M = \begin{pmatrix}
+-(CL+Q_2+Q_3)/V_1 & Q_2/V_1 & Q_3/V_1\\[2pt]
+Q_2/V_2 & -Q_2/V_2 & 0\\[2pt]
+Q_3/V_3 & 0 & -Q_3/V_3
+\end{pmatrix},
+\label{eq:pk}
+\end{equation}
+with $V_i$ compartment volumes, $Q_i$ inter-compartment flows, $CL$ clearance and $I(t)$
+the infusion rate. We use Eleveld's reference values ($V_1,V_2,V_3 = 6.28,\,25.5,\,273$~L;
+$CL = 1.79$, $Q_2 = 1.83$, $Q_3 = 1.11$~L\,min$^{-1}$) for a 35-year-old, 170~cm, 70~kg
+male; $Q_2$ is taken from Eleveld's \emph{corrigendum}, the original abstract printing
+$1.75$. The eigenvalues of $M$ are real and negative, so the dynamics are three
+exponentially decaying modes with characteristic times $\tau_i = -1/\lambda_i$ of $1.3$,
+$23$ and $406$~minutes (Figure~\ref{fig:model}B): fast exchange with lean tissue, slower
+exchange with fat, and very slow release back out of fat.
+
+\subsection{Effect-site equilibration}
+
+The effect site is a fourth compartment, small enough not to affect the others:
+\begin{equation}
+\frac{dC_e}{dt} = k_{e0}\,(C_1 - C_e), \qquad k_{e0} = 0.146~\text{min}^{-1}.
+\label{eq:ke0}
+\end{equation}
+Appending Equation~\eqref{eq:ke0} to Equation~\eqref{eq:pk} gives a block-triangular
+$4\times4$ system: the drug influences the brain but the brain does not feed back, so the
+effect site contributes one new eigenvalue, $-k_{e0}$, and leaves the three body modes
+untouched. Its time constant, $1/k_{e0} = 6.8$~min, falls between the fast and intermediate
+pharmacokinetic modes, so effect-site equilibration proceeds while propofol is still
+redistributing between compartments.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2a_pk.pdf}\\[0.9ex]
+\includegraphics[width=\textwidth]{figures/fig2bc_spectral_cortex.pdf}
+\caption{\textbf{Pharmacokinetic model and cortical dynamics.}
+\textbf{(A)} Propofol enters the blood compartment, which exchanges with lean tissue ($Q_2$)
+and fat ($Q_3$) and is the only one cleared ($CL$). Volumes are fitted parameters, not
+anatomical volumes; the dashed arrow moves no drug mass and does not feed back.
+\textbf{(B)} Normalized decay modes $e^{-t/\tau_i}$ of Equation~\eqref{eq:pk}, with
+effect-site equilibration. \textbf{(C)} Cortical potential $U(s)$ at three effect-site
+concentrations, with stable (filled) and unstable (open) equilibria and the branches they
+trace; negative $s$ is unconscious. Two saddle-node bifurcations bound the bistable window
+$\Delta C_e$, drawn at 20\% of $C_{e50}$.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Passive and bistable cortical response}
+
+Both hypotheses convert $C_e$ into a BIS reading and differ in exactly one respect.
+\textbf{H\_PK (passive)} is Eleveld's single-valued asymmetric sigmoid (half-effect
+concentration $C_{e50} = 3.08~\mu$g/mL, Hill slopes $1.89$ below and $1.47$ above, baseline
+$93.0$): one concentration always gives one BIS. \textbf{H\_NI (bistable)} models each small
+patch of cortex as a particle in a tilted double-well landscape, the \textbf{cusp
+catastrophe}:
+\begin{equation}
+U(s) = \tfrac14 s^4 - \tfrac12 a s^2 + u\,s,
+\qquad
+\tau_n\,\dot{s} = -\frac{\partial U}{\partial s} + \sigma\,\xi(t),
+\qquad
+u = \beta\,(C_e - C_{e,c}),
+\label{eq:cusp}
+\end{equation}
+where $s$ is cortical state ($s>0$ awake, $s<0$ unconscious), $a>0$ sets the barrier
+between the wells, $\tau_n$ is the relaxation time, $\sigma$ the noise amplitude and $\xi$
+unit white noise. The tilt $u$ is driven by drug: $\beta$ converts effect-site concentration
+into tilt about the unit's switch concentration $C_{e,c}$. We take $a = 1$, $\tau_n = 0.5$
+min and $\sigma = 0.2$.
+
+At $u = 0$ the potential has two stable minima separated by an unstable equilibrium. As drug
+accumulates the awake minimum shallows until it merges with that unstable equilibrium at a
+saddle-node bifurcation and the state falls to the unconscious well; on washout the reverse
+transition occurs at a lower concentration, which is the hysteresis. Both minima coexist
+while $|u| < u_c = 2(a/3)^{3/2}$, which in concentration units is a \textbf{bistable window}
+\begin{equation}
+\Delta C_e = \frac{2u_c}{\beta} = \frac{4}{\beta}\left(\frac{a}{3}\right)^{3/2},
+\label{eq:window}
+\end{equation}
+so choosing a window fixes $\beta$. At $a = 1$ and $\Delta C_e = 20\%$ of $C_{e50}$ this
+gives $\beta = 1.25$, with the two saddle-node bifurcations at $C_e = 3.82$ and
+$4.44~\mu$g/mL (Figure~\ref{fig:model}C).
+
+A single unit switches abruptly, whereas BIS falls gradually with concentration. Because BIS
+integrates activity over cortical territory, we averaged $N = 400$ units whose switch
+concentrations $C_{e,c}$ were lognormally distributed (median $4.13~\mu$g/mL, coefficient of
+variation $1.05$). The spread was calibrated so that the population's static
+concentration--response approximates Eleveld's published curve. This separates the two
+knobs --- spread sets the steepness of the mean response, $\Delta C_e$ sets the hysteresis
+--- so the comparison measures hysteresis rather than curve shape.
+
+As $\Delta C_e \to 0$ each unit loses its hysteresis and H\_NI reduces to a delay-only
+passive response, so the hypotheses are nested in the mechanism of interest. That limit is
+not numerically identical to the passive model: the calibration above is approximate rather
+than exact, and averaging a finite number of units leaves a pooled residual about $0.1$ BIS
+above the passive model at zero window. All comparisons therefore use the
+$\Delta C_e \to 0$ limit of H\_NI as the null, not the passive model itself.
+
+Both hypotheses carry the same age-dependent BIS monitor averaging delay,
+$15 + e^{0.0517\,\mathrm{age}}$ seconds ($21.1$~s at age 35), applied as a first-order lag,
+so measurement delay cannot account for any difference between them. H\_PK$'$ denotes the
+passive model with this delay included.
+
+\subsection{Simulation protocols and parameter estimation}
+
+\paragraph{Virtual subjects and noise.} The pharmacokinetic parameters above are fixed at
+Eleveld's reference values and shared by every simulated subject and both hypotheses, so the
+plasma profile $C_1(t)$ is identical throughout and the infusion schedule is computed once
+from the population model. Inter-individual variability enters only through the
+pharmacodynamic parameters: each subject's true $k_{e0}$ and $C_{e50}$ are drawn from
+median-preserving lognormal distributions with Eleveld's reported coefficients of variation
+($101\%$ and $52.3\%$), and every simulated BIS observation carries independent additive
+noise of standard deviation $8.03$ BIS units.
+
+\paragraph{Protocols.} Five effect-site ramp rates from $0.1$ to
+$0.9~\mu$g\,mL$^{-1}$\,min$^{-1}$ were realized by solving for the infusion schedule that
+produces each ramp subject to the infusion rate remaining non-negative: a pump can stop but
+cannot remove drug, so recovery is governed by redistribution and clearance rather than by
+the protocol. Each run continued through washout until $C_e$ fell below $0.8~\mu$g/mL. A
+bolus ($150$ or $200$~mg over $30$~s, then passive washout) was simulated for comparison.
+
+\paragraph{Estimation and validation.} For both cortical models the simulated $C_1(t)$ and
+BIS$(t)$ were fitted with the conventional passive model, which estimates $k_{e0}$,
+$C_{e50}$ and $\gamma$ by Nelder--Mead minimization of the BIS root-mean-square error. The
+fit receives neither the true effect-site concentration nor the identity of the generating
+hypothesis. Unless stated otherwise a ramp estimate is a single joint fit across all five
+rates for one subject, and bias is reported as $\hat{k}_{e0}/k_{e0}^{\mathrm{true}}$.
+Fitting this model to noiseless passive data recovered the true $k_{e0}$ to within $1.7\%$
+(median estimates $98.4$--$98.8\%$ of truth), and those medians varied by $0.44\%$ across
+the five ramp rates, so the estimator introduces no appreciable rate-dependent bias of its
+own.
+
+% ===========================================================================
+\section{Results}
+
+\subsection{Both models produce hysteresis in plasma concentration}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_hysteresis.pdf}
+\caption{\textbf{Concentration--response hysteresis.} BIS against \textbf{(A)} plasma and
+\textbf{(B)} true effect-site concentration, for one ramp at
+$0.5~\mu$g\,mL$^{-1}$\,min$^{-1}$ with a bistable window of $1.2~\mu$g/mL (39\% of
+$C_{e50}$), 400 cortical units, seed 3. Solid, induction; dashed, recovery; circles start,
+squares end. Both panels show the \emph{instantaneous} cortical response, with the monitor
+delay omitted from both models, so every loop is intrinsic. Trajectories stop when $C_e$
+falls below $0.8~\mu$g/mL, which is why BIS has not returned to its baseline of 93.}
+\label{fig:loops}
+\end{figure}
+
+We simulated induction and recovery under both cortical models and plotted BIS against
+plasma and against effect-site concentration (Figure~\ref{fig:loops}). Both models produced
+hysteresis against plasma concentration; only the bistable model produced it against
+effect-site concentration. Because effect-site concentration cannot be measured, and any
+estimate of it depends on $k_{e0}$, observed plasma hysteresis alone cannot establish which
+mechanism is responsible.
+
+Increasing the ramp rate shifted the induction threshold (BIS $=50$) from $3.04$ to
+$3.58~\mu$g/mL, while the recovery threshold stayed near $2.03$--$2.11~\mu$g/mL. Since
+infusion cannot be negative, recovery is limited by redistribution and clearance, so varying
+the ramp rate mainly affects induction.
+
+\subsection{Ignoring bistability leads to underestimation of $k_{e0}$}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.60\textwidth]{figures/fig4_rate.pdf}
+\caption{\textbf{Effect of ramp rate on parameter estimation.} Fitted $k_{e0}$ normalized to
+its true value, at a bistable window of 20\% of $C_{e50}$. Points are medians over 6 virtual
+subjects and bands are interquartile ranges over the same subjects. The dashed line marks
+the true parameter value. The separation between the three conditions is large, while the
+change across ramp rates within each condition is small.}
+\label{fig:ke0}
+\end{figure}
+
+We simulated BIS responses under both cortical models across five ramp rates, holding the
+true $k_{e0}$ fixed, and fitted the passive model to each dataset. The passive model without
+monitor delay recovered 95--100\% of the true $k_{e0}$ (Figure~\ref{fig:ke0}). Including the
+monitor delay in the simulated data but omitting it from the fitted model reduced recovery
+to 80--93\%. At a bistable window of 20\% of $C_{e50}$ the fitted $k_{e0}$ was only 44--51\%
+of its true value, so ignoring bistability introduced substantial bias beyond that
+attributable to monitor delay alone.
+
+The relative variation in estimates across ramp rates was nevertheless similar with and
+without bistability ($1.14\times$ and $1.16\times$). Varying the ramp rate alone therefore
+did not provide a clear means of distinguishing the two mechanisms.
+
+\subsection{Bolus and ramp protocols reveal different biases under bistability}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_protocol.pdf}
+\caption{\textbf{Effect of administration protocol on parameter estimation.}
+\textbf{(A)} Fitted $k_{e0}$ normalized to truth under each protocol, for a 200~mg bolus and
+a 20\% window. Each ramp estimate is one joint fit across all five rates for a subject, not
+an average of five independent fits; large symbols are medians over 8 virtual subjects, dots
+the subjects. \textbf{(B)} Ramp-to-bolus ratio of fitted $k_{e0}$ against window width for
+two bolus doses; passive controls are plotted at 0\%, the limit in which the bistable model
+loses its hysteresis. Medians over 6 subjects; no replicate-level estimates were stored for
+this scan.}
+\label{fig:bolus}
+\end{figure}
+
+Since varying the ramp rate alone did not distinguish the mechanisms, we asked whether
+changing the administration protocol could. Under the passive model the ramp-to-bolus ratio
+of fitted $k_{e0}$ was $1.09$ (Figure~\ref{fig:bolus}). Under bistability the ramp and bolus
+estimates were 52\% and 34\% of the true value, giving a ratio of $1.54$. Across six
+configurations spanning bistable windows of 5--40\% of $C_{e50}$ and two bolus doses the
+ratio ranged from $1.18$ to $1.87$: it exceeded 1 in every configuration, but was not
+monotonic in window width.
+
+This difference may arise because the bolus protocol chiefly samples recovery, during which
+bistability keeps the cortex unconscious at concentrations where the passive model predicts
+recovery; the passive fit compensates by reducing $k_{e0}$. Comparing administration
+protocols may therefore help detect model misspecification without knowledge of the true
+$k_{e0}$.
+
+% ===========================================================================
+\section{Discussion and future directions}
+
+Omitting neural bistability from a pharmacodynamic model substantially underestimates the
+effect-site equilibration rate constant even when the pharmacokinetics are unchanged, and
+the size of that underestimate depends on how the drug is given. This matters for
+target-controlled infusion, which uses $k_{e0}$ to convert a target effect-site
+concentration into an infusion rate: a biased $k_{e0}$ biases every predicted $C_e$. Varying
+the ramp rate alone said little about the underlying mechanism, but comparing a bolus with a
+gradual infusion did, and that comparison needs only two fits rather than knowledge of the
+truth. A practical test follows: fit one passive model with shared parameters to both
+protocols in the same patients and ask whether it can explain them jointly. Our model did
+not reproduce the gap between the published estimates of Doufas et al.\ and Schnider et
+al.\ --- their ratio, $0.37$, is opposite in direction to the simulated ramp-to-bolus
+ratios, and monitor delay alone does not explain it either --- but we could not establish
+that those studies correspond to the simulated protocols, so the comparison is not a direct
+test.
+
+This study is limited to simulated data. The bistable model's noise amplitude and relaxation
+time were not independently constrained by experiment, and the spread of switch
+concentrations reproduces the published concentration--response curve only approximately, so
+the magnitude of the bias reported here is an order of magnitude rather than a prediction.
+Other mechanisms, such as concentration-dependent changes in cerebral blood flow, could also
+make estimates protocol-dependent, and these simulations cannot separate them from neural
+inertia. The natural next step is a joint fit across protocols in clinical records
+containing both propofol administration and BIS, such as VitalDB. Our results do not
+establish whether neural inertia occurs in humans; they quantify the bias that ignoring it
+would introduce, and suggest an experimental design capable of detecting it.
+
+% ===========================================================================
+\section*{References}
+\footnotesize
+\begin{enumerate}\itemsep0pt\parskip0pt
+\item Eleveld DJ, Colin P, Absalom AR, Struys MMRF. Pharmacokinetic--pharmacodynamic
+model for propofol for broad application in anaesthesia and sedation.
+\emph{Br J Anaesth} 2018;120:942--59, and corrigendum, doi:10.1016/j.bja.2018.05.045.
+\item Doufas AG, Bakhshandeh M, Bjorksten AR, Shafer SL, Sessler DI. Induction
+speed is not a determinant of propofol pharmacodynamics.
+\emph{Anesthesiology} 2004;101:1112--21.
+\item Proekt A, Kelz MB. Explaining anaesthetic hysteresis with effect-site
+equilibration. \emph{Br J Anaesth} 2021;126:265--78.
+\item Sep\'ulveda PO, Tapia LF, Monsalves S. Neural inertia and differences
+between loss of and recovery from consciousness during total intravenous
+anaesthesia: a narrative review. \emph{Anaesthesia} 2019;74:801--9.
+\item Schnider TW, Minto CF, Shafer SL, Gambus PL, Andresen C, Goodale DB,
+Youngs EJ. The influence of age on propofol pharmacodynamics.
+\emph{Anesthesiology} 1999;90:1502--16. (Source of $k_{e0}=0.456$~min$^{-1}$;
+full text not accessible to us --- see Discussion.)
+\item Kuizenga K, Kalkman CJ, Hennis PJ. Quantitative electroencephalographic
+analysis of the biphasic concentration--effect relationship of propofol in
+surgical patients during extradural analgesia. \emph{Br J Anaesth}
+1998;80:725--32.
+\item Ludbrook GL, Upton RN, Grant C, Gray EC. Brain and blood concentrations of
+propofol after rapid intravenous injection in sheep, and their relationships to
+cerebral effects. \emph{Anaesth Intensive Care} 1996;24:445--52.
+\end{enumerate}
+
+\end{document}

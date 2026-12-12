@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Third-party skill checkout (its own git repo, not part of this project)
+schematic-figure/
+
+# Tooling runtime dropped in by an external agent
+.github/modernize/
+
+# Published PDFs of the source papers: copyrighted, not ours to redistribute.
+# Remove this line if the repository is private and you want them tracked.
+sources/
