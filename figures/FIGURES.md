@@ -31,7 +31,7 @@ node ~/.claude/skills/schematic-figure/foundation/tools/render.mjs --root fig2a_
 | 2B, 2C | `fig2bc_spectral_cortex.pdf` | `pk.spectrum(pk.build_M())`; `neural.fixed_points`, `neural.u_crit`, `neural.beta_from_window` | matplotlib |
 | 3 | `fig3_hysteresis.pdf` | live simulation: `protocol.run_protocol(0.5)`, `neural.hill_asym`, `neural.h_ni_population` | matplotlib |
 | 4 | `fig4_rate.pdf` | `rate_resolved.json` | matplotlib |
-| 5 | `fig5_protocol.pdf` | `bolus_limit.json`, `bolus_scan.json` | matplotlib |
+| 5 | `fig5_protocol.pdf` | `protocol_stats.json` | matplotlib |
 
 All PDFs embed TrueType fonts (`pdf.fonttype = 42`) and keep text selectable. SVGs are kept for
 the editable schematics and for every plot.
@@ -41,9 +41,9 @@ the editable schematics and for every plot.
 | Figure | Condition |
 |---|---|
 | 3 | ramp 0.5 ug/mL/min; bistable window 1.2 ug/mL = **39% of Ce50**; 400 units; seed 3; **no monitor delay on either trace** |
-| 4 | five ramp rates; window 20% of Ce50; median over **6** virtual subjects, band = IQR over those subjects |
-| 5A | 200 mg bolus; window 20% of Ce50; median over **8** virtual subjects; each ramp value is one **joint fit across all five rates**, not a mean of five fits |
-| 5B | windows 5, 20, 40% of Ce50 and the passive control at 0%; doses 150 and 200 mg; median over **6** virtual subjects; no replicate-level output stored, so no intervals |
+| 4 | five ramp rates; window 20% of Ce50; median over **24** virtual subjects, band = IQR over those subjects; every subject-level estimate stored in `fig4[hyp]["all"]` |
+| 5A | 200 mg bolus; window 20% of Ce50; **24** virtual subjects, dots; each ramp value is one **joint fit across all five rates**, not a mean of five fits; bars are percentile bootstrap 95% CIs of the median (10^4 resamples) |
+| 5B | windows 5, 10, 20, 30, 40% of Ce50 and the passive control at 0%; doses 150 and 200 mg; **within-subject** ramp/bolus ratio, median over the same 24 subjects, bootstrap 95% CIs |
 
 What varies between virtual subjects: true `ke0` (101% CV) and `Ce50` (52% CV), lognormal, Eleveld
 inter-individual variability (`results.make_subjects`), plus independent BIS observation noise
@@ -113,3 +113,57 @@ induction 3.14 -> 3.70 and recovery 2.09-2.19. The pattern the sentence reports 
 with ramp rate, recovery is nearly invariant -- reproduces exactly, and the offset (about
 0.1 ug/mL) is within run-to-run variation. **Recommendation:** fix and record a seed for this
 analysis, then re-quote the numbers, or state them to one decimal place.
+
+## Revision of 2026-12-12 (Figure 5 evidence strengthened)
+
+`protocol_stats.py` replaces `bolus_scan.py` as the source of Figure 5. The earlier scan
+stored only the median of 6 subjects per configuration, so the figure could carry no
+uncertainty. The new design is paired: one set of 24 virtual subjects runs through every
+configuration, both arms, and every subject-level estimate is stored.
+
+| Figure | Change |
+|---|---|
+| 4 | same experiment, `--subjects 6` -> `24`; subject-level estimates now stored; size unchanged, and the panel title now reads its own n from the JSON |
+| 5A | 8 -> 24 subjects; medians now carry bootstrap 95% CIs |
+| 5B | 6 -> 24 subjects; the plotted quantity is now the **within-subject** ratio, not a ratio of medians; windows 5/20/40% -> 5/10/20/30/40%; error bars added; height 2.85 -> 2.70 in |
+| 3 | unchanged data; height 3.05 -> 2.78 in, to keep the manuscript at 7 pages |
+
+Grid: 2 doses x 5 windows (H_NI) + 2 passive controls + 4 (tau_n, sigma) sensitivity
+configurations = 16, at 24 subjects = 384 paired fits, ~68 min on 6 workers.
+Statistics: percentile bootstrap (10^4 resamples) on the median, paired Wilcoxon signed-rank
+on ramp vs bolus. Logs: `protocol_stats.log`, `rr24.log`.
+
+`protocol_contrast.py` reads that JSON and refits nothing: it forms the per-subject contrast
+q = rho(H_NI) / rho(H_PK') against the dose-matched passive control and writes
+`protocol_contrast.json`. Its bootstrap seed and resample count are fixed in the file,
+because two configurations sit close enough to q = 1 that the interval's lower limit moves
+with the seed; the quoted "nine of ten" is that script's output, and the borderline
+configuration (200 mg, 40% window, q = 1.20 [1.00, 1.45]) is named in its log.
+
+### What the larger sample changed
+
+| Quantity | 6-8 subjects | 24 subjects |
+|---|---|---|
+| passive control ramp/bolus ratio | 1.09 | **1.23** [1.20, 1.34] |
+| H_NI ramp/bolus ratio, 20% window, 200 mg | 1.54 | **1.69** [1.48, 1.77] |
+| H_NI range over the window/dose grid | 1.18-1.87 (6 configs) | 1.54-1.97 (10 configs) |
+| H_PK recovery of true ke0 across rates | 95-100% | 98-99% |
+| H_PK' recovery (monitor delay in data, not in fit) | 80-93% | 83-93% |
+| H_NI recovery | 44-51% | 44-51% |
+| rate drift, H_NI / H_PK' | 1.14x / 1.16x | 1.16x / 1.12x |
+
+The substantive change is the first row. With 8 subjects the passive control looked close to
+1, which supported reading any protocol dependence as evidence of bistability. With 24 it is
+**1.23 with a CI that excludes 1** (paired Wilcoxon p = 1.2e-7): the 21.1 s monitor delay by
+itself biases the bolus estimate more than the ramp estimate, because the bolus crosses the
+responsive concentration range in seconds and the ramp takes minutes. The bistability claim
+therefore had to be restated as a comparison against that control rather than against 1, and
+the manuscript now does so, both in Results and in the Discussion.
+
+The sensitivity block is new: at the 20% window and 200 mg, tau_n from 0.25 to 1.0 min and
+sigma from 0.1 to 0.4 give ratios 1.55-1.81, all above the control at p < 1e-3. Neither
+parameter is constrained by published data, which is why they were varied.
+
+`bolus_limit.py` and `bolus_scan.py` are kept: they are the original single-point check and
+its six-configuration sign test, and `bolus_limit.json` / `bolus_scan.json` still hold their
+output. No figure or quoted number depends on them now.

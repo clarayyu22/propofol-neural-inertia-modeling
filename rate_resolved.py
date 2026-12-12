@@ -46,6 +46,8 @@ def ke0_by_rate(protos, hyp, subs, rng, window=None, **kw):
     return dict(median=np.median(A, axis=0).tolist(),
                 lo=np.percentile(A, 25, axis=0).tolist(),
                 hi=np.percentile(A, 75, axis=0).tolist(),
+                all=A.tolist(),            # one row per subject, one column per rate
+                n=int(A.shape[0]),
                 drift=float(np.median(A, axis=0).max()
                             / np.median(A, axis=0).min()))
 
@@ -63,9 +65,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--subjects", type=int, default=6)
     ap.add_argument("--windows", type=int, default=6)
+    # The (rate x window) separation grid below is a diagnostic: no figure or
+    # quoted number depends on it, so it need not carry the Figure 4 sample.
+    ap.add_argument("--grid-subjects", type=int, default=None)
     ap.add_argument("--seed", type=int, default=31)
     ap.add_argument("--out", default="rate_resolved.json")
     a = ap.parse_args()
+    g_sub = a.subjects if a.grid_subjects is None else a.grid_subjects
 
     t0 = time.time()
     protos = results.precompute_protocols()
@@ -77,7 +83,8 @@ def main():
     W4 = 0.20 * neural.CE50
     print("=" * 70)
     print("FIGURE 4: apparent ke0 vs ramp rate")
-    print(f"  bistable window for H_NI = {W4:.4f} ug/mL (20% of Ce50)")
+    print(f"  bistable window for H_NI = {W4:.4f} ug/mL (20% of Ce50),"
+          f" {a.subjects} subjects")
     print("=" * 70)
     fig4 = {}
     for hyp in ("H_PK", "H_PKp", "H_NI"):
@@ -101,11 +108,11 @@ def main():
     # ---------------------------------------------------------- Figure 5
     windows = np.geomspace(0.02 * neural.CE50, 0.40 * neural.CE50, a.windows)
     print("\n" + "=" * 70)
-    print(f"FIGURE 5: separation by (ramp rate, window), "
-          f"{a.windows} windows x {a.subjects} subjects")
+    print(f"DIAGNOSTIC: separation by (ramp rate, window), "
+          f"{a.windows} windows x {g_sub} subjects")
     print("=" * 70)
     rng = np.random.default_rng(a.seed + 1)
-    subs = results.make_subjects(a.subjects, rng, variable=True)
+    subs = results.make_subjects(g_sub, rng, variable=True)
     base = resid_by_rate(protos, "H_PKp", subs, rng)
     print("  H_PK' per-rate residual floor: "
           + np.array2string(base, precision=3))
@@ -113,7 +120,7 @@ def main():
     grid = []
     for w in windows:
         rng = np.random.default_rng(a.seed + 1)
-        subs = results.make_subjects(a.subjects, rng, variable=True)
+        subs = results.make_subjects(g_sub, rng, variable=True)
         r = resid_by_rate(protos, "H_NI", subs, rng, window=w)
         grid.append((r - base).tolist())
         print(f"  w={w:6.4f} ({100*w/neural.CE50:5.1f}% Ce50)  sep by rate: "
@@ -130,7 +137,8 @@ def main():
     print("  (ratio >> 0 means the five rates are NOT redundant: different")
     print("   ramp rates carry different amounts of the bistability signal.)")
 
-    json.dump(dict(rates=rates, fig4=fig4, W4=float(W4),
+    json.dump(dict(rates=rates, fig4=fig4, W4=float(W4), subjects=a.subjects,
+                   grid_subjects=g_sub,
                    excess_drift=float(excess), sign_ok=bool(sign_ok),
                    windows=windows.tolist(),
                    pct_ce50=(100 * windows / neural.CE50).tolist(),

@@ -1,0 +1,50 @@
+==========================================================================
+RAMP vs BOLUS: paired, subject-level, with uncertainty
+==========================================================================
+  24 virtual subjects x 16 configurations = 384 paired fits, 6 workers
+
+    20/384 fits    0.0 min elapsed,   0.7 min left
+    40/384 fits    5.2 min elapsed,  44.5 min left
+    60/384 fits   10.2 min elapsed,  55.3 min left
+    80/384 fits   15.9 min elapsed,  60.4 min left
+   100/384 fits   20.1 min elapsed,  57.2 min left
+   120/384 fits   24.0 min elapsed,  52.9 min left
+   140/384 fits   27.2 min elapsed,  47.4 min left
+   160/384 fits   27.3 min elapsed,  38.2 min left
+   180/384 fits   33.1 min elapsed,  37.5 min left
+   200/384 fits   40.2 min elapsed,  37.0 min left
+   220/384 fits   43.7 min elapsed,  32.5 min left
+   240/384 fits   46.7 min elapsed,  28.0 min left
+   260/384 fits   49.5 min elapsed,  23.6 min left
+   280/384 fits   51.6 min elapsed,  19.2 min left
+   300/384 fits   54.9 min elapsed,  15.4 min left
+   320/384 fits   57.7 min elapsed,  11.5 min left
+   340/384 fits   59.9 min elapsed,   7.8 min left
+   360/384 fits   63.5 min elapsed,   4.2 min left
+   380/384 fits   67.3 min elapsed,   0.7 min left
+   384/384 fits   67.6 min elapsed,   0.0 min left
+
+  block           hyp  dose   win   tau   sig   ramp  bolus    rho          95% CI    >1        p
+  control       H_PKp   150    --  0.50  0.20  0.940  0.773  1.218 [ 1.17, 1.35]   92%  6.0e-07
+  window_scan    H_NI   150    5%  0.50  0.20  0.751  0.482  1.568 [ 1.52, 1.59]  100%  1.2e-07
+  window_scan    H_NI   150   10%  0.50  0.20  0.671  0.394  1.695 [ 1.65, 1.76]  100%  1.2e-07
+  window_scan    H_NI   150   20%  0.50  0.20  0.566  0.307  1.858 [ 1.61, 1.96]   92%  1.7e-06
+  window_scan    H_NI   150   30%  0.50  0.20  0.493  0.249  1.798 [ 1.57, 2.14]   88%  6.4e-05
+  window_scan    H_NI   150   40%  0.50  0.20  0.409  0.221  1.966 [ 1.50, 2.14]   88%  4.9e-04
+  control       H_PKp   200    --  0.50  0.20  0.940  0.752  1.225 [ 1.20, 1.34]  100%  1.2e-07
+  window_scan    H_NI   200    5%  0.50  0.20  0.751  0.499  1.544 [ 1.47, 1.58]  100%  1.2e-07
+  window_scan    H_NI   200   10%  0.50  0.20  0.671  0.427  1.593 [ 1.56, 1.65]  100%  1.2e-07
+  window_scan    H_NI   200   20%  0.50  0.20  0.566  0.339  1.686 [ 1.48, 1.77]   88%  5.1e-06
+  window_scan    H_NI   200   30%  0.50  0.20  0.493  0.283  1.714 [ 1.42, 1.82]   88%  1.5e-04
+  window_scan    H_NI   200   40%  0.50  0.20  0.409  0.249  1.566 [ 1.37, 1.81]   79%  4.3e-03
+  sensitivity    H_NI   200   20%  0.25  0.20  0.601  0.383  1.553 [ 1.50, 1.65]   92%  6.0e-07
+  sensitivity    H_NI   200   20%  1.00  0.20  0.519  0.292  1.809 [ 1.60, 1.89]   92%  1.3e-05
+  sensitivity    H_NI   200   20%  0.50  0.10  0.561  0.335  1.685 [ 1.47, 1.77]   88%  8.3e-06
+  sensitivity    H_NI   200   20%  0.50  0.40  0.595  0.355  1.683 [ 1.55, 1.78]   92%  1.2e-06
+
+  H_NI median rho spans 1.54 to 1.97 over 14 configurations
+  CI excludes 1 in 14/14 of them; controls: 150 mg rho = 1.22 [1.17,1.35], 200 mg rho = 1.23 [1.20,1.34]
+
+  wrote protocol_stats.json   (67.6 min)
+
+[exited with code 0]

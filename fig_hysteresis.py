@@ -41,7 +41,7 @@ def fig3_hysteresis(stem="fig3_hysteresis"):
                                   n_units=400, rng=rng)
     kpk = int(np.argmax(ce))                      # induction | recovery
 
-    fig, ax = plt.subplots(1, 2, figsize=(FS.TEXTWIDTH_IN, 3.05))
+    fig, ax = plt.subplots(1, 2, figsize=(FS.TEXTWIDTH_IN, 2.78))
     fig.subplots_adjust(left=0.085, right=0.985, top=0.80, bottom=0.155,
                         wspace=0.26)
 

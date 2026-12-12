@@ -1,0 +1,30 @@
+======================================================================
+FIGURE 4: apparent ke0 vs ramp rate
+  bistable window for H_NI = 0.6160 ug/mL (20% of Ce50), 24 subjects
+======================================================================
+  H_PK   ke0_hat/ke0_true by rate: [0.978 0.992 0.984 0.983 0.985]   drift(max/min) = 1.0150
+  H_PKp  ke0_hat/ke0_true by rate: [0.929 0.917 0.885 0.856 0.831]   drift(max/min) = 1.1184
+  H_NI   ke0_hat/ke0_true by rate: [0.497 0.511 0.482 0.462 0.442]   drift(max/min) = 1.1568
+
+  pre-registered sign: ke0_hat RISES with ramp rate
+    H_NI  first 0.497 -> last 0.442   WRONG SIGN
+  excess drift of H_NI over H_PK' = 1.0343x
+
+======================================================================
+DIAGNOSTIC: separation by (ramp rate, window), 6 windows x 6 subjects
+======================================================================
+  H_PK' per-rate residual floor: [8.096 8.104 8.002 8.051 7.865]
+  w=0.0616 (  2.0% Ce50)  sep by rate: [-0.077 -0.121  0.233  0.004  0.288]
+  w=0.1121 (  3.6% Ce50)  sep by rate: [-0.225 -0.147  0.261 -0.228  0.277]
+  w=0.2042 (  6.6% Ce50)  sep by rate: [-0.177  0.021  0.083 -0.059  0.394]
+  w=0.3717 ( 12.1% Ce50)  sep by rate: [-0.089 -0.028  0.206  0.087  0.244]
+  w=0.6767 ( 22.0% Ce50)  sep by rate: [0.179 0.145 0.126 0.068 0.293]
+  w=1.2320 ( 40.0% Ce50)  sep by rate: [0.157 0.095 0.239 0.083 0.264]
+
+  at the widest window: mean sep 0.168 BIS, spread (max-min) 0.181 BIS, ratio 1.08
+  (ratio >> 0 means the five rates are NOT redundant: different
+   ramp rates carry different amounts of the bistability signal.)
+
+  wrote rate_resolved.json   (3889.6 s)
+
+[exited with code 0]
