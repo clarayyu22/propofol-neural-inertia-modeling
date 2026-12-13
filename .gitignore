@@ -14,3 +14,9 @@ schematic-figure/
 # Published PDFs of the source papers: copyrighted, not ours to redistribute.
 # Remove this line if the repository is private and you want them tracked.
 sources/
+
+# Local snapshots of the manuscript before a merge; not part of the record.
+backups/
+
+# Tectonic build output.
+texout/
