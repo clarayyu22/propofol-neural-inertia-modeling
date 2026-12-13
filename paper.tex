@@ -1,17 +1,12 @@
-% ---------------------------------------------------------------------------
-%  Protocol-dependent bias in propofol pharmacodynamic parameter estimation.
-%  Compile with pdflatex. Requires figures/ in the same directory.
-% ---------------------------------------------------------------------------
+
 \documentclass[10pt]{article}
 
-% 0.95 in margins give \textwidth = 6.60 in = 168 mm, the width every figure
-% was drawn at, so each PDF is placed 1:1 and its labels print at 9 pt.
 \usepackage[margin=0.95in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{microtype}
-\usepackage{xurl}          % let the repository URL break across lines
+\usepackage{xurl}          
 \usepackage[hidelinks]{hyperref}
 
 \captionsetup{font=small,labelfont=bf,skip=4pt}
@@ -21,19 +16,18 @@
 \setlength{\textfloatsep}{10pt}
 \setlength{\intextsep}{10pt}
 
-% Let a large float share its page with text instead of taking the page alone.
+
 \renewcommand{\topfraction}{0.92}
 \renewcommand{\bottomfraction}{0.75}
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.85}
 \setcounter{topnumber}{2}\setcounter{totalnumber}{3}
 
-% \Large rather than the class default: at \LARGE the first line overflows the
-% text block and the title breaks into three ragged lines.
+
 \title{\bfseries\Large Protocol-Dependent Bias in Propofol Pharmacodynamic\\
 Parameter Estimation Under Neural Bistability}
 \author{Clara Yu\\[2pt]
-\small California Institute of Technology, Pasadena, California}
+\small California Institute of Technology \\ \small Pasadena, California, USA}
 \date{}
 
 \begin{document}
