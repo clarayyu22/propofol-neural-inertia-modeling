@@ -52,17 +52,12 @@ and whether the administration protocol can expose that bias. We simulated propo
 pharmacokinetics with either a passive or a bistable cortical response and fitted the same
 conventional passive model to both. With an intrinsic bistable window of 20\% of the
 half-effect concentration, the passive fit underestimated $k_{e0}$ by 49--56\% across five
-infusion rates, and varying the rate changed that bias little. Comparing a gradual ramp with
-a bolus, however, separated them: in 24 virtual subjects the ramp-to-bolus ratio of fitted
+infusion rates. In 24 virtual subjects the ramp-to-bolus ratio of fitted
 $k_{e0}$ was $1.69$ ($95\%$ CI $1.48$--$1.77$) under bistability against $1.23$
-($1.20$--$1.34$) under the passive model, where the monitor delay alone already makes the
-bolus estimate the worse of the two. Protocol-dependent estimates may therefore detect
-unmodeled neural dynamics without measuring effect-site concentration; whether they
+($1.20$--$1.34$) under the passive model, where the monitor delay alone contributed to a worse
+bolus estimate. Protocol-dependent estimates may therefore detect
+unmodeled neural dynamics without measuring effect-site concentration, but whether they
 distinguish the mechanisms in clinical data remains open. Ultimately, accounting for intrinsic neural dynamics in pharmacodynamic models could improve predictions of anesthetic response and support more precise propofol dosing and recovery management.
-
-\smallskip
-\noindent\emph{All subjects, concentrations and BIS values reported here are simulated; the
-study uses no human or animal data. The published models it builds on are cited in full.}
 \end{abstract}
 
 % ===========================================================================
@@ -346,41 +341,43 @@ paired.}
 \label{fig:bolus}
 \end{figure}
 
-Since varying the ramp rate alone did not distinguish the mechanisms, we asked whether
-changing the administration protocol could. Ramp and bolus data were simulated in the same
-24 subjects, so each subject contributes a within-subject ratio
+Since varying the ramp rate alone did not distinguish the two mechanisms,
+we investigated whether changing the administration protocol could be more
+informative. We simulated ramp and bolus administration in the same 24
+virtual subjects and calculated the ratio of ramp-derived to bolus-derived
+fitted $k_{e0}$ for each subject,
 $\rho = \hat{k}_{e0,\mathrm{ramp}}/\hat{k}_{e0,\mathrm{bolus}}$.
 
-Under the passive model $\rho$ was already greater than one, $1.23$ ($95\%$ CI
-$1.20$--$1.34$; Figure~\ref{fig:bolus}A): the ramp estimate recovered 94\% of the true
-$k_{e0}$ and the bolus estimate only 75\%. A $21$~s measurement lag costs little on a ramp
-that takes minutes to cross the responsive range of concentrations, and a great deal on a
-bolus that crosses it in seconds, so protocol dependence by itself is not evidence of
-bistability. Bistability added to it. At a 20\% window and a $200$~mg bolus the ramp and
-bolus estimates fell to 57\% and 34\% of the true value, giving $\rho = 1.69$
-($1.48$--$1.77$; paired Wilcoxon $p = 5\times10^{-6}$), and compared subject by subject with
-the passive control, bistability raised $\rho$ by a further factor of $1.36$
-($1.07$--$1.42$, $p = 4\times10^{-4}$).
+Under the passive model with monitor delay, the ramp and bolus estimates
+recovered 94\% and 75\% of the true $k_{e0}$, respectively, giving a
+median $\rho$ of $1.23$ ($95\%$ CI: $1.20$--$1.34$;
+Figure~\ref{fig:bolus}A). The BIS monitor delay has a greater effect
+on parameter estimation under bolus administration because drug
+concentrations change more rapidly. Consequently, protocol-dependent
+bias can occur even in the absence of neural bistability. However,
+introducing bistability further reduced the ramp and bolus estimates
+to 57\% and 34\% of the true value, respectively, for a bistable window
+of 20\% of $C_{e50}$ and a $200$~mg bolus. This increased the median
+$\rho$ to $1.69$ ($95\%$ CI: $1.48$--$1.77$). Relative to the passive
+control, bistability increased the within-subject ratio by a median
+factor of $1.36$ ($95\%$ CI: $1.07$--$1.42$; paired Wilcoxon
+$p = 4\times10^{-4}$).
 
-The effect persisted across the grid (Figure~\ref{fig:bolus}B). Over ten combinations of
-bistable window and bolus dose, $\rho$ ranged from $1.54$ to $1.97$ and every interval lay
-above the passive control's, but the ratio was not monotonic in window width. The
-within-subject contrast against the control ran from $1.20$ to $1.49$ and excluded one in
-nine of the ten, its lower limit sitting at $1.00$ at the widest windows with the $200$~mg
-bolus, where the spread between subjects is largest. Varying $\tau_n$ from $0.25$ to
-$1.0$~min and $\sigma$ from $0.1$ to $0.4$ gave $\rho$ between $1.55$ and $1.81$, every one
-above the control ($p < 10^{-3}$).
+To assess the robustness of this finding, we repeated the analysis
+across different bistable window widths and bolus doses
+(Figure~\ref{fig:bolus}B). The median ratios ranged from $1.54$ to
+$1.97$, exceeding the corresponding passive controls in all ten
+configurations. The increase relative to the passive control was
+supported by the paired confidence intervals in nine of the ten
+configurations. Similar results were obtained when varying the
+cortical relaxation time $\tau_n$ from $0.25$ to $1.0$~min and
+the noise amplitude $\sigma$ from $0.1$ to $0.4$, with median
+ratios ranging from $1.55$ to $1.81$.
 
-The greater underestimation under bolus administration may
-come from its longer recovery phase relative to induction.
-During recovery, neural bistability delays the increase in
-BIS even as the effect-site concentration decreases. The
-passive model may compensate for this delay by estimating a
-smaller $k_{e0}$, attributing prolonged
-unconsciousness to slower drug equilibration. Comparing
-parameter estimates across administration protocols may
-therefore help identify limitations of the passive model
-without requiring knowledge of the true $k_{e0}$.
+These results suggest that differences in parameter estimates across
+administration protocols, beyond those attributable to monitor delay
+alone, may help identify limitations of conventional pharmacodynamic
+models without requiring knowledge of the true $k_{e0}$.
 
 % ===========================================================================
 \section{Discussion and future directions}
