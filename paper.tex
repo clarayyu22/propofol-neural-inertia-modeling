@@ -13,8 +13,9 @@
 \setlength{\parskip}{0pt}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
-\setlength{\textfloatsep}{10pt}
-\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\setlength{\floatsep}{6pt}
 
 
 \renewcommand{\topfraction}{0.92}
@@ -63,8 +64,9 @@ Pharmacokinetic (PK) models describe distribution and clearance; pharmacodynamic
 relate concentration to effect. To absorb the delay between them, PK/PD models introduce a
 hypothetical effect-site compartment with concentration $C_e$ that equilibrates with plasma
 at a rate $k_{e0}$. Depth of anesthesia is measured by the bispectral index (BIS), an
-EEG-derived number near 93 when awake and at or below 40 under deep anesthesia, with
-BIS $=50$ the induction and recovery threshold.
+EEG-derived number near 93 when awake and at or below 40 under deep anesthesia. We take
+BIS $=50$ as the operational threshold for induction and recovery throughout; it is a
+modeling convention adopted for consistency, not a universal clinical criterion.
 
 Patients lose consciousness at a higher plasma concentration than the one at which they
 recover. This response depends on the history of concentration, not only its current value.
@@ -209,8 +211,11 @@ As $\Delta C_e \to 0$ each unit loses its hysteresis and H\_NI reduces to a dela
 passive response, so the hypotheses are nested in the mechanism of interest. That limit is
 not numerically identical to the passive model: the calibration above is approximate rather
 than exact, and averaging a finite number of units leaves a pooled residual about $0.1$ BIS
-above the passive model at zero window. All comparisons therefore use the
-$\Delta C_e \to 0$ limit of H\_NI as the null, not the passive model itself.
+above the passive model at zero window. That limit is therefore used as the null wherever
+BIS residuals are compared, since it alone shares the same sampling structure and makes the
+artefact cancel. The parameter-estimation results below do not use it: there the conventional
+passive model is fitted to each dataset and the resulting $\hat{k}_{e0}$ is compared against
+H\_PK and H\_PK$'$, the models an analyst would actually have.
 
 \paragraph{Monitor delay.} The BIS monitor averages the EEG over an epoch before
 reporting, adding a delay of its own: $15 + e^{0.0517\,\mathrm{age}}$ seconds ($21.1$~s at
@@ -306,7 +311,8 @@ change across ramp rates within each condition is small.}
 \end{figure}
 
 We simulated BIS responses under both cortical models across five ramp rates in 24 virtual
-subjects, holding the true $k_{e0}$ fixed, and fitted the passive model to each dataset. The
+subjects, holding each subject's true $k_{e0}$ fixed across rates and conditions while it
+varied between subjects as above, and fitted the passive model to each dataset. The
 passive model without monitor delay recovered 98--99\% of the true $k_{e0}$
 (Figure~\ref{fig:ke0}). Including the monitor delay in the simulated data but omitting it
 from the fitted model reduced recovery to 83--93\%. At a bistable window of 20\% of $C_{e50}$ the fitted $k_{e0}$ was only 44--51\%
@@ -384,8 +390,9 @@ comparing parameter estimates across administration protocols
 may help detect limitations of conventional pharmacodynamic
 models. That comparison is quantitative rather than qualitative, since the monitor delay by
 itself already produces a ramp-to-bolus ratio of $1.23$: a protocol-dependent estimate
-implicates unmodeled cortical dynamics only when it exceeds what the known measurement delay
-can account for. Inaccurate estimates of $k_{e0}$ could lead to errors in predicting the onset and duration of anesthesia, potentially affecting drug dosing and recovery management. Incorporating neural dynamics into pharmacodynamic models, if clinically validated, could improve predictions of anesthetic response and support more precise administration of propofol.
+is informative only when it exceeds what the known measurement delay can account for, and
+even then points to some unmodeled dynamics rather than to bistability in particular, since
+other physiological mechanisms could produce a similar excess. Inaccurate estimates of $k_{e0}$ could lead to errors in predicting the onset and duration of anesthesia, potentially affecting drug dosing and recovery management. Incorporating neural dynamics into pharmacodynamic models, if clinically validated, could improve predictions of anesthetic response and support more precise administration of propofol.
 
 This study is limited to simulated data, and other physiological
 mechanisms, such as changes in cerebral blood flow, may also
@@ -400,12 +407,23 @@ inertia occurs in humans, they demonstrate the potential
 consequences of omitting it from pharmacodynamic models.
 
 % ===========================================================================
-\section*{Code and data availability}
+% \section*{Acknowledgments}
+% \footnotesize
+% \noindent
+% <add here if you want one>
+% \normalsize
+
+% ===========================================================================
+\section*{Declarations}
 \footnotesize
 \noindent
-No new experimental data were generated: every result derives from simulations built on the
-published population models cited below. The code, the stored simulation output and the
-figure sources, with the random seeds that regenerate every number and figure here, are at
+\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent
+\textbf{Code and data availability.} No new experimental data were generated: every result
+derives from simulations built on the published population models cited below. The code, the
+stored simulation output and the figure sources, with the random seeds that regenerate every
+number and figure here, are at
 \begin{center}\vspace{-5pt}
 \url{https://github.com/clarayyu22/propofol-neural-inertia-modeling}
 \vspace{-5pt}\end{center}
@@ -413,8 +431,8 @@ figure sources, with the random seeds that regenerate every number and figure he
 
 % ===========================================================================
 \section*{References}
-\footnotesize
-\begin{enumerate}\itemsep0pt\parskip0pt
+\scriptsize
+\begin{enumerate}\itemsep0pt\parskip0pt\topsep2pt
 \item Eleveld DJ, Colin P, Absalom AR, Struys MMRF. Pharmacokinetic--pharmacodynamic
 model for propofol for broad application in anaesthesia and sedation.
 \emph{Br J Anaesth} 2018;120:942--59, and corrigendum, doi:10.1016/j.bja.2018.05.045.
@@ -428,8 +446,7 @@ between loss of and recovery from consciousness during total intravenous
 anaesthesia: a narrative review. \emph{Anaesthesia} 2019;74:801--9.
 \item Schnider TW, Minto CF, Shafer SL, Gambus PL, Andresen C, Goodale DB,
 Youngs EJ. The influence of age on propofol pharmacodynamics.
-\emph{Anesthesiology} 1999;90:1502--16. (Source of $k_{e0}=0.456$~min$^{-1}$;
-full text unavailable to us.)
+\emph{Anesthesiology} 1999;90:1502--16. 
 \item Kuizenga K, Kalkman CJ, Hennis PJ. Quantitative electroencephalographic
 analysis of the biphasic concentration--effect relationship of propofol in
 surgical patients during extradural analgesia. \emph{Br J Anaesth}
