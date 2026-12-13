@@ -152,7 +152,7 @@ def fig5_protocol(stats="protocol_stats.json", stem="fig5_protocol"):
                  mfc=("white" if mfc == "white" else ORANGE), mec=ORANGE,
                  mew=1.3, zorder=5)
     axC.plot([], [], "o", color=ORANGE, ms=5.4, mec=ORANGE, mew=1.3,
-             ls="none", label="Passive control (0% window)")
+             ls="none", label="Passive control, monitor delay")
     axC.set_xticks([0, 5, 10, 20, 30, 40])
     axC.set_xlabel(r"Bistable window (% of $C_{e50}$)")
     axC.set_ylabel(r"$\hat{k}_{e0,\mathrm{ramp}}\,/\,\hat{k}_{e0,\mathrm{bolus}}$")
