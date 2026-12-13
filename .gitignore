@@ -20,3 +20,13 @@ backups/
 
 # Tectonic build output.
 texout/
+
+# Zip built for uploading to Overleaf; rebuildable, not part of the record.
+overleaf-upload.zip
+
+# The manuscript is drafted outside this repository.
+paper.tex
+paper.pdf
+PRIMEarxiv.sty
+references.bib
+overleaf-upload/

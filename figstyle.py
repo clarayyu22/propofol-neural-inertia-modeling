@@ -68,9 +68,15 @@ def use():
     })
 
 
-def panel(ax, letter, dx=-0.02, dy=1.02):
-    """Bold uppercase panel label, consistent across the paper."""
-    ax.text(dx, dy, letter, transform=ax.transAxes, fontsize=11,
+def panel(ax, letter, dx=-0.02, dy=1.02, size=11):
+    """Bold uppercase panel label.
+
+    size is in points on this figure's own canvas. Because savefig uses a
+    tight bbox, each figure is saved at a slightly different width and is
+    then rescaled by \includegraphics, so matching the rendered size across
+    figures drawn by different toolchains means passing size explicitly.
+    """
+    ax.text(dx, dy, letter, transform=ax.transAxes, fontsize=size,
             fontweight="bold", va="bottom", ha="right", color=INK)
 
 

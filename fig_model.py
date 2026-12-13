@@ -72,7 +72,9 @@ def fig2_spectral_cortex(stem="fig2bc_spectral_cortex", window_frac=0.20):
                labelspacing=0.26, borderaxespad=0.1,
                frameon=True, facecolor="white", edgecolor="none",
                framealpha=0.88, borderpad=0.25)
-    FS.panel(axD, "B", dx=-0.13, dy=1.01)
+    # 10.4pt here renders at 10.5pt, matching panel A, which the JS
+    # toolchain draws at 10.66pt on a slightly wider canvas.
+    FS.panel(axD, "B", dx=-0.13, dy=1.01, size=10.4)
 
     # ============================================================== C (top)
     s = np.linspace(-1.55, 1.55, 500)
@@ -107,7 +109,7 @@ def fig2_spectral_cortex(stem="fig2bc_spectral_cortex", window_frac=0.20):
              r"cortical state $s$      ($s<0$ unconscious,  "
              r"$s>0$ conscious)",
              ha="center", va="top", fontsize=7.4, color=INK)
-    FS.panel(axL[0], "C", dx=-0.24, dy=1.34)
+    FS.panel(axL[0], "C", dx=-0.24, dy=1.34, size=10.4)
 
     # ============================================================== C (bottom)
     sb = np.linspace(-1.62, 1.62, 2000)
