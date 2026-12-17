@@ -1,5 +1,7 @@
 # Modeling the effects of neural inertia on propofol pharmacodynamics
 
+Manuscr[https://github.com/clarayyu22/propofol-neural-inertia-modeling/blob/main/manuscript.pdf](url)ipt
+
 Does cortical bistability bias conventional pharmacodynamic estimates of the propofol
 effect-site equilibration rate constant $k_{e0}$ — and can the drug administration
 protocol reveal that bias?
